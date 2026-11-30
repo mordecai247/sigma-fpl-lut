@@ -6451,8 +6451,9 @@ K.212 SPACE/GAMMA ADVICE — Ricoh_GR_Positive_Film.cube (30/11)
 - User asked which space/gamma to use for
   `21FilmLookLuts/LUTs/Ricoh_GR_Positive_Film.cube`. Read-only inspection only;
   the cube was NOT modified.
-- Evidence: header says "Virtual LUT Lab 2.2 color-only export" and
-  "Display-referred RGB input, not V-Log"; no `FPSUP_INPUT_*` author lines.
+- Evidence: header says "Virtual LUT Lab 2.2 color-only export" (2.2 is the
+  pack/app version, NOT a gamma value) and "Display-referred RGB input,
+  not V-Log"; no `FPSUP_INPUT_*` author lines.
   The neutral axis is essentially same-domain/encoded
   (`0.25→0.1992`, `0.50→0.5044`, `0.75→0.8095`, `0.875→0.9614`, clipping near
   `0.94`), i.e. it expects gamma-encoded display RGB in and out, not linear or
