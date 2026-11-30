@@ -6431,3 +6431,19 @@ K.210 FINAL PROBE — w015 IS FIRST OFFLINE GATE-PASSING CANDIDATE (30/11)
   `jfit.c:11` comment present verbatim in the pinned stock tree (NEON registers
   are not saved); no NEON code or intrinsic was introduced.
 
+K.211 PUBLISH SYNC COMPLETED (30/11)
+- The earlier background `git push` failures were environmental: the background
+  shell could not resolve `git` and later could not open an auth dialog. Used the
+  absolute `C:\Program Files\Git\cmd\git.exe` and the already-authenticated
+  portable `gh` (`gh auth setup-git`); no token was printed or stored in the
+  repo.
+- Pushed local commits `a2de523` and `ee6ce92` to
+  `https://github.com/mordecai247/sigma-fpl-lut.git`. Verified
+  `refs/heads/main = ee6ce92e631ea5f2f9e615a1711f74152e905691` and a clean
+  working tree. The published HANDOVER now includes K.203–K.210 (the offline
+  checker-fit sweep and the w015 CANDIDATE gate result).
+- Publication is a handover/evidence sync only. The installer remains
+  `add_lut_CANDIDATE`; `package_release=MUST_STOP` is unchanged and no camera
+  Match gain is claimed without the labelled COLOR OFF vs LUT same-scene JPG
+  pair and real-camera verification.
+
