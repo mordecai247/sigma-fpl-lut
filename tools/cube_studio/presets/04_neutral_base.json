@@ -1,0 +1,9 @@
+{
+  "title": "Neutral identity - safe starting point",
+  "size": 33,
+  "space": "rec709",
+  "gamma": "gamma24",
+  "ops": [
+    {"op": "contrast", "amount": 1.0, "pivot": 0.18}
+  ]
+}

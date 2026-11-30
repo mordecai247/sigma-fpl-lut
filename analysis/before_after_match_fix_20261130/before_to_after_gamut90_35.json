@@ -1,0 +1,40 @@
+{
+  "tool": "cube_studio.py",
+  "card_written": false,
+  "config": "D:\\Setup\\sigma mod\\analysis\\before_after_match_fix_20261130\\config_v1_gamut90_35.json",
+  "config_sha256": "4997C8F6E2F5C4BD182F742FD13ECA07AD13F929EC6ABA947A87F0BB829F02D4",
+  "ops": [
+    {
+      "op": "lab_transfer_from_images",
+      "source": "C:/Users/minhm/Downloads/before.jfif",
+      "target": "C:/Users/minhm/Downloads/after.jfif",
+      "stride": 4,
+      "winsor": 4.0
+    },
+    {
+      "op": "gamut_compress",
+      "threshold": 0.9,
+      "strength": 0.35
+    }
+  ],
+  "size": 33,
+  "space": "rec709",
+  "gamma": "gamma24",
+  "output": {
+    "path": "D:\\Setup\\sigma mod\\analysis\\before_after_match_fix_20261130\\before_to_after_gamut90_35.cube",
+    "bytes": 1078292,
+    "sha256": "8B2F5887B70F542D4604F3B074082F20A60E69C0B55CFAE374EAFD57D8AC4375",
+    "rows": 35937,
+    "finite": true,
+    "clamped": true
+  },
+  "grid_stats": {
+    "L_mean": 74.433,
+    "L_sigma": 22.415,
+    "LabC_mean": 49.961,
+    "HSV_sat": 0.5016,
+    "Y_mean": 0.7094,
+    "Y_sigma": 0.2468,
+    "clip_frac": 0.05916
+  }
+}

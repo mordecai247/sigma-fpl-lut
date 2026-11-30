@@ -1,0 +1,21 @@
+{
+  "title": "before to after gentle Lab transfer + gamut compress 90/35",
+  "size": 33,
+  "space": "rec709",
+  "gamma": "gamma24",
+  "ops": [
+    {
+      "op": "lab_transfer",
+      "src_mean": [25.681449693666153, 0.6544979412525999, 0.9414389021448657],
+      "src_sigma": [23.37896273774391, 5.770469260216111, 7.564679627900765],
+      "dst_mean": [35.64880010278647, 1.7258572840256832, 2.956302582347429],
+      "dst_sigma": [28.428193834, 10.534823142, 13.755742831],
+      "winsor": 4.0
+    },
+    {
+      "op": "gamut_compress",
+      "threshold": 0.90,
+      "strength": 0.35
+    }
+  ]
+}

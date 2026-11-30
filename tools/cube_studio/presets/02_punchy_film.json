@@ -1,0 +1,14 @@
+{
+  "title": "Punchy film - deep contrast, gentle split tone",
+  "size": 33,
+  "space": "rec709",
+  "gamma": "gamma24",
+  "ops": [
+    {"op": "white_balance", "temperature": 8, "tint": -3},
+    {"op": "contrast", "amount": 7.0, "pivot": 0.20, "per_channel": false},
+    {"op": "tone_curve", "points": [[0.0, 0.0], [0.18, 0.14], [0.5, 0.52], [0.82, 0.9], [1.0, 1.0]]},
+    {"op": "saturation", "gain": 1.12, "method": "hsv", "soft": true},
+    {"op": "split_tone", "shadow": [0.02, 0.01, 0.05], "highlight": [0.05, 0.03, 0.0], "balance": 0.5, "amount": 0.35},
+    {"op": "gamut_compress", "threshold": 0.9, "strength": 0.35}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "before to after Lab transfer + gamut compress 90/35",
+  "size": 33,
+  "space": "rec709",
+  "gamma": "gamma24",
+  "ops": [
+    {
+      "op": "lab_transfer_from_images",
+      "source": "C:/Users/minhm/Downloads/before.jfif",
+      "target": "C:/Users/minhm/Downloads/after.jfif",
+      "stride": 4,
+      "winsor": 4.0
+    },
+    {
+      "op": "gamut_compress",
+      "threshold": 0.90,
+      "strength": 0.35
+    }
+  ]
+}

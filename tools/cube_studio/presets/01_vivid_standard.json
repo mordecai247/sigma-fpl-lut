@@ -1,0 +1,17 @@
+{
+  "title": "Vivid Standard - exact Lab match to SDIM1621",
+  "size": 33,
+  "space": "rec709",
+  "gamma": "gamma24",
+  "comment": "K.169 measured pair: SDIM1620 (LUT) -> SDIM1621 (Standard), same scene. Lab C is nearly equal (11.26 vs 11.41); the difference is L sigma 14.64 -> 25.56. lab_transfer matches BOTH mean and sigma, unlike a plain S-curve which brightens this dark scene by ~21 L*.",
+  "ops": [
+    {
+      "op": "lab_transfer",
+      "src_mean": [36.24, -1.06, 0.32],
+      "src_sigma": [14.64, 12.76, 7.24],
+      "dst_mean": [35.02, 1.66, -0.22],
+      "dst_sigma": [25.56, 13.85, 9.16],
+      "winsor": 4.0
+    }
+  ]
+}

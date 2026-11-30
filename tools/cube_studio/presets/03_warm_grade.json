@@ -1,0 +1,18 @@
+{
+  "title": "Warm grade - HSL selective colour",
+  "size": 33,
+  "space": "rec709",
+  "gamma": "gamma24",
+  "ops": [
+    {"op": "exposure", "stops": 0.15},
+    {"op": "white_balance", "temperature": 22, "tint": 6},
+    {"op": "contrast", "amount": 5.0, "pivot": 0.18},
+    {"op": "hsl", "ranges": [
+      {"hue_center": 30, "hue_width": 28, "sat_gain": 1.25, "light_delta": 0.02},
+      {"hue_center": 205, "hue_width": 35, "sat_gain": 0.85, "hue_delta": -5},
+      {"hue_center": 130, "hue_width": 30, "sat_gain": 1.1}
+    ]},
+    {"op": "color_balance", "lift": [0.01, 0.005, 0.02], "gamma": [0.05, 0, -0.04], "gain": [1.04, 1.0, 0.96]},
+    {"op": "saturation", "gain": 1.08, "method": "lab", "soft": true}
+  ]
+}

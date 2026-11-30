@@ -1,0 +1,32 @@
+# Curated staging folder: keep third-party/vendor/binary artefacts out
+__pycache__/
+*.pyc
+*.JFT
+*.jft
+LUT4.BIN
+*.bin
+!add_lut_CANDIDATE/fpSup/**/*.BIN
+*.pcapng
+*.zip
+*.msi
+*.7z
+*.jpg
+*.jpeg
+*.png
+*.dng
+.env
+
+repos_study/
+ghidra/
+software/
+BACK UP/
+extracted/
+diagnostics/
+_ARCHIVE/
+TRIAL_PACKAGE_*/
+21FilmLookLuts/
+SFL_Negative_1/
+*_fpSup_full_src/
+_fpSup_public_min/
+
+!add_lut_CANDIDATE.zip

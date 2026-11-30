@@ -1,0 +1,38 @@
+{
+  "card_written": false,
+  "jft_written": false,
+  "installed": false,
+  "new_cube": "D:\\Setup\\sigma mod\\analysis\\before_after_match_fix_20261130\\before_to_after_gamut90_35.cube",
+  "new_sha256": "8B2F5887B70F542D4604F3B074082F20A60E69C0B55CFAE374EAFD57D8AC4375",
+  "report_hash_matches": true,
+  "old_cube_sha256": "9E6668618ABE11878E63085A01C103C61ECD46351B36E3376B33092316C19D4B",
+  "old_unchanged": true,
+  "header": [
+    "TITLE \"before to after Lab transfer + gamut compress 90/35\"",
+    "# FPSUP_INPUT_COLOR_SPACE rec709",
+    "# FPSUP_INPUT_GAMMA gamma24",
+    "LUT_3D_SIZE 33",
+    "DOMAIN_MIN 0.0 0.0 0.0",
+    "DOMAIN_MAX 1.0 1.0 1.0"
+  ],
+  "grid": {
+    "L_mean": 74.433,
+    "L_sigma": 22.415,
+    "LabC_mean": 49.961,
+    "HSV_sat": 0.5016,
+    "Y_mean": 0.7094,
+    "Y_sigma": 0.2468,
+    "clip_frac": 0.05916
+  },
+  "grid_matches_simulation": true,
+  "applied_before": {
+    "L_mean": 35.656,
+    "L_sigma": 33.634,
+    "LabC": 14.687,
+    "HSV": 0.4918,
+    "Y_mean": 0.3652
+  },
+  "dE_vs_after": 7.906,
+  "dE_vs_original_applied": 0.259,
+  "note": "Offline only. Camera Match of this candidate is UNPROVEN."
+}

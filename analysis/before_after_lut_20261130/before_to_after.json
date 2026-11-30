@@ -1,0 +1,69 @@
+{
+  "tool": "make_cube_from_reference.py",
+  "card_written": false,
+  "source": {
+    "path": "C:\\Users\\minhm\\Downloads\\before.jfif",
+    "bytes": 165565,
+    "sha256": "04932B72769369713DDD7801917A05DE8A71935AF696268B706EB20A1CF84B34",
+    "size": [
+      2048,
+      1361
+    ],
+    "sampled_pixels": 174592,
+    "lab_mean": [
+      25.681449693666153,
+      0.6544979412525999,
+      0.9414389021448657
+    ],
+    "lab_sigma": [
+      23.37896273774391,
+      5.770469260216111,
+      7.564679627900765
+    ]
+  },
+  "target": {
+    "path": "C:\\Users\\minhm\\Downloads\\after.jfif",
+    "bytes": 239165,
+    "sha256": "05A46B46318763846B33C50507E2420E3408E55FB9862A47327A5978C99F34BC",
+    "size": [
+      2048,
+      1361
+    ],
+    "sampled_pixels": 174592,
+    "lab_mean": [
+      35.64880010278647,
+      1.7258572840256832,
+      2.956302582347429
+    ],
+    "lab_sigma": [
+      33.44493392250218,
+      15.049747346223446,
+      19.651061187727162
+    ]
+  },
+  "winsor_sigma": 4.0,
+  "stride": 4,
+  "sat_gain": 1.0,
+  "sigma_ratio_Lab": [
+    1.4305567914913253,
+    2.608062995843741,
+    2.597738721842002
+  ],
+  "interpretation": "L ratio > 1 = more contrast (the usual fix for \"nh\u1ea1t\"); a/b ratios = chroma spread",
+  "target_hsv_sat": 0.3232165887549733,
+  "predicted_hsv_sat": 0.5514570981301432,
+  "predicted_L_mean_sigma": [
+    35.722,
+    33.418
+  ],
+  "target_L_mean_sigma": [
+    35.649,
+    33.445
+  ],
+  "output": {
+    "path": "D:\\Setup\\sigma mod\\analysis\\before_after_lut_20261130\\before_to_after.cube",
+    "bytes": 1078269,
+    "sha256": "9E6668618ABE11878E63085A01C103C61ECD46351B36E3376B33092316C19D4B",
+    "rows": 35937
+  }
+}
