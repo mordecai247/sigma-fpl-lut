@@ -6447,3 +6447,23 @@ K.211 PUBLISH SYNC COMPLETED (30/11)
   Match gain is claimed without the labelled COLOR OFF vs LUT same-scene JPG
   pair and real-camera verification.
 
+K.212 SPACE/GAMMA ADVICE — Ricoh_GR_Positive_Film.cube (30/11)
+- User asked which space/gamma to use for
+  `21FilmLookLuts/LUTs/Ricoh_GR_Positive_Film.cube`. Read-only inspection only;
+  the cube was NOT modified.
+- Evidence: header says "Virtual LUT Lab 2.2 color-only export" and
+  "Display-referred RGB input, not V-Log"; no `FPSUP_INPUT_*` author lines.
+  The neutral axis is essentially same-domain/encoded
+  (`0.25→0.1992`, `0.50→0.5044`, `0.75→0.8095`, `0.875→0.9614`, clipping near
+  `0.94`), i.e. it expects gamma-encoded display RGB in and out, not linear or
+  log input. K.36 already fixed the same 21-look pack family at Rec.709 /
+  Gamma 2.4 / Color matrix OFF.
+- Recommendation: `input_space=rec709`, `input_gamma=gamma24`,
+  `color_matrix=off`. Do NOT use `linear`, `gamma26`, `srgb`/`srgb`, or the
+  `rec709` gamma menu item (fpSup marks it as "pending; no numerical
+  substitute"); do not apply Standard/saturation on top of the LUT.
+- If tags are ever baked into a COPY for import, the lines are
+  `# FPSUP_INPUT_COLOR_SPACE rec709`, `# FPSUP_INPUT_GAMMA gamma24`,
+  `# FPSUP_COLOR_MATRIX off`; otherwise set the same values in the UI/override.
+  `package_release=MUST_STOP` and all no-write constraints remain unchanged.
+
