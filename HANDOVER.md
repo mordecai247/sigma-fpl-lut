@@ -5922,3 +5922,158 @@ K.191 GITHUB SHARING PREFLIGHT — READ-ONLY, CHUA TAO REPO/PUSH (30/11)
   and any third-party/licence-restricted LUT/source trees. Large binaries go
   to GitHub Releases or Git LFS, not normal Git history.
 
+K.192 CURATED GITHUB STAGING FOLDER CREATED — NO REPO/PUSH (30/11)
+- User: "Hãy tạo cho mình folder, chỉ up những file quan trọng". New script
+  `analysis/create_github_publish_staging_20261130.py` created
+  `D:/Setup/sigma-github-publish/` with 34 files, 2.554 MB total. It copies
+  explicit files only; no `git init`, no remote, no push, no credential use.
+- Included: HANDOVER/RULES/REPO_LESSONS/SESSION_HANDOFF/FINAL_REPORT/fast_report;
+  `tools/make_cube_from_reference` (README + .py only);
+  `tools/cube_studio` (README, .py, .bat, 4 presets only — no `out/` or
+  `__pycache__`); four before/after audit+simulation files;
+  `analysis/before_after_lut_20261130/`, `analysis/before_after_match_fix_20261130/`
+  and `analysis/postconvert_sat_jft_20261130/` (small reports/configs/scripts
+  plus the two 1 MB cubes).
+- Generated `README.md` (status MUST_STOP, included/excluded list, license TBD)
+  and `.gitignore` (excludes third-party trees, binaries, JPG/JFT/LUT4, dumps).
+  `MANIFEST.tsv` records 33 copied files with size+SHA256 (the manifest itself
+  is the 34th file and is not self-hashed).
+- Verification: all 33 manifest hashes match; forbidden extension count 0
+  (`.JFT/.bin/.pcapng/.zip/.msi/.jpg/.jpeg/.png/.dng`); conservative text
+  secret-pattern scan candidate count 0 inside the staging folder. This is NOT
+  a formal gitleaks run; run one before making the repo public.
+- Still blocked: choose license, install/Auth `gh`, then user must approve
+  repo visibility and push. Nothing has been uploaded anywhere.
+
+K.193 CAMERA CANDIDATE PACKAGE ADDED TO STAGING — STILL MUST_STOP (30/11)
+- User: "Bỏ Các script/report audit + simulation before/after. Cần có bộ để cài
+  vào thẻ nhớ và tạo hướng dẫn để người dùng khác có thể tải và áp dụng vào
+  máy ảnh của họ". New script
+  `analysis/update_github_publish_camera_package_20261130.py` updated ONLY
+  `D:/Setup/sigma-github-publish/`; no git init/push, no card `E:`, no JFT, no
+  LUT4.BIN, no install on camera.
+- Removed from STAGING (not from the source workspace): the four before/after
+  audit/simulation files listed in K.192. They remain intact under
+  `D:/Setup/sigma mod/analysis/`.
+- Added `camera_install_CANDIDATE/` with:
+  `fpSup/LUT/before_to_after_gamut90_35.cube` (copy of the K.188 candidate,
+  SHA256 `8B2F5887...AC4375`), bilingual VI/EN `INSTALL.md`, and
+  `SHA256SUMS.txt`. Also added downloadable `camera_install_CANDIDATE.zip`
+  (SHA256 `ABB12681DB1E5515BCAD01A9EED42B9069E552913C0713A77CC08F5A95A88BC2`,
+  3 members, zip test OK). `.gitignore` got an exception for that one zip.
+- `INSTALL.md` states CANDIDATE, not verified on camera; backup card first;
+  copy only the `.cube` into `fpSup/LUT/`; do not overwrite, do not hand-edit
+  `.JFT` or `LUT4.BIN`; settings Rec.709 / Gamma 2.4 / Amount 100 / matrix
+  Off for COLOR OFF footage or Standard (sdim1621 on the card) for Standard
+  footage; do NOT raise camera Saturation to override the LUT; record Match/dE;
+  shoot labelled COLOR OFF vs LUT pair; rollback by turning LUT Off and
+  removing only the copied cube.
+- README rewritten to describe the candidate package and the removed files.
+  Initial manifest regeneration accidentally included the previous
+  `MANIFEST.tsv` itself, so verification showed a false mismatch; the script
+  was fixed to exclude the manifest and it was regenerated cleanly. Final:
+  34 files, 3.883 MB; `MANIFEST.tsv` has 33 data rows and all hashes match;
+  forbidden extensions 0 (except the allowed download zip); secret-pattern
+  scan 0 candidates. NOT a formal gitleaks run.
+- `package_release=MUST_STOP` unchanged. Still no labelled verification pair,
+  so no claim of improved camera Match and no official release.
+
+K.194 USER CLARIFIED: NEED ADD-LUT CARD PACKAGE, NOT CUBE-ONLY (30/11)
+- User: "Không, ý tôi là bộ cài để copy vào thẻ nhớ thêm tính năng add LUT".
+  Replaced the K.193 cube-only `camera_install_CANDIDATE/` and its zip in the
+  GitHub STAGING folder with `add_lut_CANDIDATE/` + `add_lut_CANDIDATE.zip`.
+  No git init/push, no card write, no JFT/LUT4 write, no camera action.
+- Target is the camera actually in hand: **SIGMA fp L firmware 3.02**. Evidence
+  read-only from `E:/fpSup`: LOADER `52EA05B8...63739615` (19,916 B), COLS
+  `3883E2AE...6494928` (25,100 B, hybrid10 K.155), SUPMGR `178AD2C3...A311FA`,
+  UI 0/1/2/3 `89CD.../48DD.../D556.../C1A5...`, COLOR `078456D3...15B624C`,
+  FPSUP `19EA6CD0...530C670F`, SUPMGR UI `D2C5F1C4...36129E5`, MENU
+  `3E53322A...81C74F27`, AutoRun `F67DEC7C...3151FB`.
+- New script `analysis/create_add_lut_package_20261130.py` copied each file from
+  a verified workspace source (not from the card), compared its SHA256 to the
+  read-only card copy for 12 non-cube files, and added the V1 cube
+  `8B2F5887...AC4375` as the only new payload. All 12 card/source hashes match.
+- Package tree: `AutoRun.txt`, `fpSup/{LOADER.BIN,COLS.BIN,SUPMGR.BIN}`,
+  `fpSup/UI/{0,1,2,3,COLOR,FPSUP,MENU,SUPMGR}.BIN`, and
+  `fpSup/LUT/before_to_after_gamut90_35.cube`, plus `INSTALL.md` (VI/EN),
+  `SHA256SUMS.txt` (13 rows) and `SOURCES.tsv` (13 rows, 12 `YES` card checks,
+  cube `N/A_CANDIDATE_CUBE`).
+- Deliberately EXCLUDED: `LUT4.BIN` (camera-managed), all `LUTDATA/*.JFT`,
+  `LUTROW.BIN` (absent on current card; loader logs OPEN FAIL but harmless),
+  marker `.TXT` files, existing user LUTs, and any third-party/licence tree.
+- `INSTALL.md` says SIGMA fp L 3.02 only; CANDIDATE / MUST_STOP; backup card;
+  copy only `AutoRun.txt` + `fpSup/` to card root; remove old v3 `NN*.BIN`;
+  do not touch `LUT4.BIN`/JFT; Instant Start/Fast Start OFF and fpSup page ON;
+  settings Rec.709 / Gamma 2.4 / Amount 100 / matrix Off for COLOR OFF or
+  Standard (`sdim1621`) for Standard footage; no saturation override; record
+  Match/dE; shoot labelled OFF vs LUT pair; rollback by restoring backup or
+  removing only the copied cube.
+- Final staging: 47 files, 4.766 MB; `MANIFEST.tsv` 46 data rows, all hashes
+  match; old cube-only package and zip removed; `.gitignore` exception changed
+  to `!add_lut_CANDIDATE.zip`; download zip SHA256
+  `4501B71F2FFEC4B002D51BC314A04EC2D3E14352F7317ECF3D17CD6855CA0385`, 16
+  members, zip test OK, no LUT4/JFT inside; forbidden files 0; secret-pattern
+  candidates 0 (NOT a formal gitleaks run).
+- Still blocked: choose license, real secret scan, install/auth `gh`, user
+  approval of visibility/push, and labelled camera proof before any release.
+  No claim that Match improved.
+
+K.195 USER APPROVED GITHUB PUBLISH — DECISIONS LOCKED, gh INSTALL RUNNING (30/11)
+- User asked "Bạn có thể up lên github cho tôi không", then answered the
+  preflight questions: repo name **"Sigma fpL LUT"**, visibility **public**;
+  GitHub CLI install + browser/device auth **approved**; license **MIT**.
+- GitHub repo slug will be `sigma-fpl-lut` (spaces cannot be used in a repo
+  name). This is a PUBLISH decision only; `package_release=MUST_STOP` is
+  unchanged and no camera Match claim is made.
+- Added `D:/Setup/sigma-github-publish/LICENSE` (MIT, copyright "2026 sigma mod
+  contributors") and updated README to state MIT + target public repo.
+  Regenerated `MANIFEST.tsv`: 47 data rows, all hashes match. No git init yet.
+- Preflight recheck: `gh` NOT installed at the time, git global user.name/email
+  empty, no `GH_TOKEN/GITHUB_TOKEN`, staging not a git repo, winget available.
+- Started `winget install --id GitHub.cli -e --accept-source-agreements
+  --accept-package-agreements --disable-interactivity`. It downloaded and
+  verified `gh_2.106.0_windows_amd64.msi` and reached "Starting package
+  install...", then exceeded the 600 s foreground timeout and moved to
+  background shell `sh_22a65a557001JnBvJUEfWHE5Dw`. Not polled further; waiting
+  for automatic completion notification before continuing.
+- NEXT after gh install: confirm `gh --version`; run device-code auth with
+  output redirected to a temp log, read the user code from that log and give it
+  to the user; after auth completes set local git identity from `gh api user`,
+  `git init -b main`, `git add`, commit, create public repo `sigma-fpl-lut`,
+  push. Do not print any token. If auth cannot be completed without user
+  action, stop and hand the code/URL to the user.
+
+K.196 GITHUB PUBLISH COMPLETED — REPO PUBLIC, PUSH VERIFIED (30/11)
+- Winget MSI install failed with exit code 1603 and only "Install server not
+  responding" in its log. Fell back to the OFFICIAL PORTABLE zip
+  `gh_2.106.0_windows_amd64.zip`, SHA256
+  `D406F442CA0BAA3D3E9C695E9CDED1AA48E67DAD3294B8947E5AB84F980B4844`,
+  matching GitHub's published checksums. Extracted to
+  `C:/Users/minhm/AppData/Local/Temp/opencode/gh_portable/bin/gh.exe`; no
+  system-wide install.
+- Device-code auth: gave user code `177D-8DC6` + https://github.com/login/device.
+  The background shell exited 1 only because PowerShell treated gh's normal
+  progress output on stderr as an error record; the log showed
+  `Authentication complete` and `Logged in as mordecai247`.
+  `gh auth status`: github.com account `mordecai247`, git protocol https,
+  token scopes `gist, read:org, repo`. No token value printed.
+- `gh api user` returned empty name/email, so local repo identity was set to
+  `mordecai247` / `mordecai247@users.noreply.github.com`. `git init -b main`
+  ran in `D:/Setup/sigma-github-publish`; `gh repo view` confirmed the target
+  slug did not exist before creation.
+- IMPORTANT FIX before commit: `.gitignore`'s `*.bin` rule was silently
+  excluding all package `.BIN` files. Added
+  `!add_lut_CANDIDATE/fpSup/**/*.BIN`; final staged set is 48 files including
+  LOADER/COLS/SUPMGR and all 8 UI BINs. Regenerated `MANIFEST.tsv` (47 data
+  rows, all hashes match) and staged it.
+- Root commit `d81acb17e6d2c331a79353bacf56c3f73defc2ab`:
+  `Curated Sigma fp L add-LUT candidate package and audit snapshot`.
+- `gh repo create sigma-fpl-lut --public --source=. --remote=origin --push`
+  created `https://github.com/mordecai247/sigma-fpl-lut`, visibility PUBLIC,
+  default branch main. `git ls-remote origin HEAD` matches the local commit.
+  `gh api ...git/trees/main?recursive=1` confirms all add_lut package BINs,
+  cube, INSTALL/SHA/SOURCES and the zip are present on the remote.
+- License MIT is in the repo. `package_release=MUST_STOP` is UNCHANGED: this
+  publish is a research/candidate snapshot, not an approved LUT release, and no
+  camera Match improvement is claimed. No labelled OFF vs LUT pair yet.
+

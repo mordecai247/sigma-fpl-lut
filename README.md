@@ -35,7 +35,9 @@ bộ ADD LUT này. Các file audit/simulation before/after đã được bỏ kh
 - `add_lut_CANDIDATE/SOURCES.tsv`: ánh xạ từng file cài về nguồn trong workspace
   và kết quả so sánh read-only với thẻ fp L 3.02 đang audit.
 
-License: **MIT** (`LICENSE`). Repo đích: `sigma-fpl-lut` (public).
+License: **MIT** (`LICENSE`). Published at
+https://github.com/mordecai247/sigma-fpl-lut (public, branch `main`).
+
 `package_release` vẫn là `MUST_STOP`; public repo không có nghĩa là LUT đã
-được xác nhận trên camera. Chưa `git init`, chưa tạo repo, chưa push tính đến
-thời điểm ghi README này.
+được xác nhận trên camera. Chưa có cặp JPG có nhãn COLOR OFF vs LUT cùng cảnh,
+nên không khẳng định Match tăng.
